@@ -13,16 +13,19 @@ public class MainMenu
 {
     private int _userChoice;
     private readonly ProfitCalculator _calculator;
-    private readonly int _profitCalculatorOption = 1;
+    private readonly SeedYieldTracker _seedYieldTracker;
+    private const int _profitCalculatorOption = 1;
+    private const int _seedYieldTrackerOption = 3;
 
     private readonly List<int> _validChoices = new()
     {
         1, 2, 3
     };
 
-    public MainMenu(ProfitCalculator calculator)
+    public MainMenu(ProfitCalculator calculator, SeedYieldTracker seedYieldTracker)
     {
         _calculator = calculator;
+        _seedYieldTracker = seedYieldTracker;
     }
 
     public void DisplayMenu()
@@ -65,15 +68,18 @@ public class MainMenu
             return;
         }
 
-        if (_userChoice == _profitCalculatorOption)
+        switch (_userChoice)
         {
-            await _calculator.CalculateProfitForPotions();
-            _calculator.DisplayCalculations();
-            return;
-        }
-        else
-        {
-            Console.WriteLine("TODO: This feature hasn't been implemented yet");
+            case _profitCalculatorOption:
+                await _calculator.CalculateProfitForPotions();
+                _calculator.DisplayCalculations();
+                return;
+            case _seedYieldTrackerOption:
+                _seedYieldTracker.DisplaySeedYieldStats();
+                return;
+            default:
+                Console.WriteLine("TODO: This feature hasn't been implemented yet");
+                return;
         }
     }
 }

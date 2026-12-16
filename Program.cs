@@ -1,8 +1,12 @@
-using System.Net.Http.Headers;
 using osrs_farming_herblore_calc.Models;
 using osrs_farming_herblore_calc.Constants;
 using osrs_farming_herblore_calc.Domain;
 using osrs_farming_herblore_calc.Core;
+
+using System.Net.Http.Headers;
+using static System.IO.Path;
+using static System.IO.Directory;
+
 
 var debug = false;
 
@@ -13,6 +17,10 @@ HttpClient httpClient = new()
 
 httpClient.DefaultRequestHeaders.UserAgent.Add(
     new ProductInfoHeaderValue(new ProductHeaderValue("farming_herblore_calc_ipopcorn_on_Discord")));
+
+var currentDir = GetCurrentDirectory();
+var filePath = Join(currentDir, "Data", "SeedYield.csv");
+var fileReader = File.OpenText(filePath);
 
 List<PotionComponents> potionsToGet = new()
 {
@@ -26,8 +34,9 @@ List<PotionComponents> potionsToGet = new()
 };
 
 ProfitCalculator calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
+SeedYieldTracker seedYieldTracker = new SeedYieldTracker(fileReader);
 
-MainMenu menu = new(calculator);
+MainMenu menu = new(calculator, seedYieldTracker);
 
 menu.DisplayMenu();
 await menu.GetUserChoice();
