@@ -2,6 +2,9 @@ using System.Net.Http.Headers;
 using osrs_farming_herblore_calc.Models;
 using osrs_farming_herblore_calc.Constants;
 using osrs_farming_herblore_calc.Domain;
+using osrs_farming_herblore_calc.Core;
+
+var debug = false;
 
 HttpClient httpClient = new()
 {
@@ -10,10 +13,6 @@ HttpClient httpClient = new()
 
 httpClient.DefaultRequestHeaders.UserAgent.Add(
     new ProductInfoHeaderValue(new ProductHeaderValue("farming_herblore_calc_ipopcorn_on_Discord")));
-
-ProfitCalculator calculator = new ProfitCalculator(httpClient, debug: false);
-
-Console.WriteLine("Getting Prices");
 
 List<PotionComponents> potionsToGet = new()
 {
@@ -26,13 +25,9 @@ List<PotionComponents> potionsToGet = new()
     new PotionComponents("antifire", new Item("Antifire potion(4)", ItemIds.ANTIFIRE_POT_4), new Item("Lantadyme seed", ItemIds.LANTADYME_SEED)),
 };
 
-var calculations = await calculator.CalculateProfitForPotions(potionsToGet);
+ProfitCalculator calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
 
-calculations.Sort();
-calculations.Reverse();
-foreach(var calc in calculations)
-{
-    Console.WriteLine($"Calculation for {calc.Name}");
-    Console.WriteLine($"Break Even Point: {calc.BreakEvenPoint}");
-    Console.WriteLine($"Profit per 8 herbs: {calc.ProfitPer8Herbs}\n");
-}
+MainMenu menu = new(calculator);
+
+menu.DisplayMenu();
+await menu.GetUserChoice();

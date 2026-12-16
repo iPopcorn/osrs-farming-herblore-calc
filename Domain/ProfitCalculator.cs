@@ -8,17 +8,22 @@ public class ProfitCalculator
     private readonly string _getItemByIdPath = "api/v2/osrs/latest?id=";
     private readonly HttpClient _httpClient;
 
-    public ProfitCalculator(HttpClient httpClient, bool? debug)
+    private readonly IEnumerable<PotionComponents> _potionComponents;
+
+    private List<ProfitCalculation> _calculations;
+
+    public ProfitCalculator(HttpClient httpClient, IEnumerable<PotionComponents> potionComponents, bool? debug)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException($"{typeof(HttpClient)} is required");
+        _potionComponents = potionComponents;
         _debug = debug ?? false;
+        _calculations = new();
     }
 
-    public async Task<List<ProfitCalculation>> CalculateProfitForPotions(IEnumerable<PotionComponents> potions)
+    public async Task CalculateProfitForPotions()
     {
-        List<ProfitCalculation> calculations = new();
 
-        foreach(var components in potions)
+        foreach(var components in _potionComponents)
         {
             await GetPriceForComponents(components);
 
@@ -32,10 +37,20 @@ public class ProfitCalculator
               ProfitPer8Herbs = profitFor8Herbs,  
             };
 
-            calculations.Add(calculation);
+            _calculations.Add(calculation);
         }
+    }
 
-        return calculations;
+    public void DisplayCalculations()
+    {
+        _calculations.Sort();
+        _calculations.Reverse();
+        foreach(var calc in _calculations)
+        {
+            Console.WriteLine($"Calculation for {calc.Name}");
+            Console.WriteLine($"Break Even Point: {calc.BreakEvenPoint}");
+            Console.WriteLine($"Profit per 8 herbs: {calc.ProfitPer8Herbs}\n");
+        }
     }
 
     private async Task GetPriceForComponents(PotionComponents components)
