@@ -8,4 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Google.Apis" Version="1.80.0" />
+    <PackageReference Include="Google.Apis.Auth" Version="1.80.0" />
+    <PackageReference Include="Google.Apis.Sheets.v4" Version="1.79.0.4353" />
+  </ItemGroup>
+
 </Project>
