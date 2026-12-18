@@ -20,7 +20,9 @@ httpClient.DefaultRequestHeaders.UserAgent.Add(
 
 var currentDir = GetCurrentDirectory();
 var filePath = Join(currentDir, "Data", "SeedYield.csv");
+var credentialPath = Join(currentDir, "credentials_service_account.json");
 var fileReader = File.OpenText(filePath);
+var credentialFileStream = File.OpenText(credentialPath).BaseStream;
 
 List<PotionComponents> potionsToGet = new()
 {
@@ -33,10 +35,14 @@ List<PotionComponents> potionsToGet = new()
     new PotionComponents("antifire", new Item("Antifire potion(4)", ItemIds.ANTIFIRE_POT_4), new Item("Lantadyme seed", ItemIds.LANTADYME_SEED)),
 };
 
-ProfitCalculator calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
-SeedYieldTracker seedYieldTracker = new SeedYieldTracker(fileReader);
 
-MainMenu menu = new(calculator, seedYieldTracker);
 
-menu.DisplayMenu();
-await menu.GetUserChoice();
+var googleApiHandler = new GoogleApiHandler(credentialFileStream);
+googleApiHandler.GetSheet();
+// ProfitCalculator calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
+// SeedYieldTracker seedYieldTracker = new SeedYieldTracker(fileReader);
+
+// MainMenu menu = new(calculator, seedYieldTracker);
+
+// menu.DisplayMenu();
+// await menu.GetUserChoice();
