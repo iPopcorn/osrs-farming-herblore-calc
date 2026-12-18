@@ -12,6 +12,7 @@ public class GoogleApiHandler
 {
     private readonly ServiceAccountCredential _serviceAccountCredential;
     private readonly SheetsService _sheets;
+    private readonly SpreadsheetsResource.ValuesResource _valuesResource;
     private readonly List<string> _scopes = [];
     private readonly string _appName = "OSRS Farming Herblore Calculator";
     private readonly string _sheetId = "1UCwaxcD6ymrsisDNjCsgXD2kNjFM8mXZVASy3H4PUq4";
@@ -24,6 +25,12 @@ public class GoogleApiHandler
             HttpClientInitializer = _serviceAccountCredential,
             ApplicationName = _appName
         });
+        _valuesResource = new(_sheets);
+    }
+
+    public ValueRange? GetCellData(string query)
+    {
+        return _valuesResource.Get(_sheetId, query).Execute();
     }
 
     public void GetSheet()
@@ -59,7 +66,7 @@ public class GoogleApiHandler
 
         SpreadsheetsResource.ValuesResource values = new(_sheets);
         
-        var valResp = values.Get(_sheetId, "A1:B1").Execute();
+        var valResp = values.Get(_sheetId, "F1:F").Execute();
         Console.WriteLine($"number of values: {valResp.Values.Count}");
 
         foreach(var list in valResp.Values)
