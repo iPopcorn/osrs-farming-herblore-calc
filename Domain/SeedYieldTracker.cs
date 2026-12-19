@@ -45,6 +45,12 @@ public class SeedYieldTracker
         Console.WriteLine(statsString);
     }
 
+    public void AppendSeedYieldStats()
+    {
+        var range = "'Seed Yield'!A9:D10";
+        var values = 
+    }
+
     private SeedYieldStats? GetSeedYieldStats()
     {
         var query = "F1:F";

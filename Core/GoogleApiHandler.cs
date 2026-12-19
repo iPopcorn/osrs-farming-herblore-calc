@@ -33,6 +33,18 @@ public class GoogleApiHandler
         return _valuesResource.Get(_sheetId, query).Execute();
     }
 
+    public void AppendRow(string range, IList<IList<object>> values)
+    {
+        var req = new ValueRange()
+        {
+            Values = values
+        };
+
+        _ = _valuesResource.Append(req, _sheetId, range).Execute();
+
+        return;
+    }
+
     public void GetSheet()
     {
         // var spreadsheet = await _sheets.Spreadsheets.Get(_sheetId).ExecuteAsStreamAsync();
