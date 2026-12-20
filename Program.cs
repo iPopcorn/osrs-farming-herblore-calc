@@ -38,10 +38,11 @@ List<PotionComponents> potionsToGet = new()
 
 
 var googleApiHandler = new GoogleApiHandler(credentialFileStream);
-ProfitCalculator calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
-SeedYieldTracker seedYieldTracker = new SeedYieldTracker(googleApiHandler, debug);
+var calculator = new ProfitCalculator(httpClient, potionsToGet, debug);
+var seedYieldTracker = new SeedYieldTracker(googleApiHandler, debug);
 
-MainMenu menu = new(calculator, seedYieldTracker);
+var seedYieldTrackerMenu = new SeedYieldTrackerMenu(seedYieldTracker);
+var menu = new MainMenu(calculator, seedYieldTrackerMenu);
 
 menu.DisplayMenu();
 await menu.GetUserChoice();

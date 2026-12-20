@@ -47,8 +47,12 @@ public class SeedYieldTracker
 
     public void AppendSeedYieldStats()
     {
-        var range = "'Seed Yield'!A9:D10";
-        var values = 
+        // var range = "'Seed Yield'!A9:D10";
+        var now = DateTime.Now;
+
+        Console.WriteLine($"time: {now:dd/MM/yyyy HHmm}", now);
+
+        return;
     }
 
     private SeedYieldStats? GetSeedYieldStats()

@@ -13,7 +13,7 @@ public class MainMenu
 {
     private int _userChoice;
     private readonly ProfitCalculator _calculator;
-    private readonly SeedYieldTracker _seedYieldTracker;
+    private readonly SeedYieldTrackerMenu _seedYieldTrackerMenu;
     private const int _profitCalculatorOption = 1;
     private const int _seedYieldTrackerOption = 3;
 
@@ -22,10 +22,10 @@ public class MainMenu
         1, 2, 3
     };
 
-    public MainMenu(ProfitCalculator calculator, SeedYieldTracker seedYieldTracker)
+    public MainMenu(ProfitCalculator calculator, SeedYieldTrackerMenu seedYieldTrackerMenu)
     {
         _calculator = calculator;
-        _seedYieldTracker = seedYieldTracker;
+        _seedYieldTrackerMenu = seedYieldTrackerMenu;
     }
 
     public void DisplayMenu()
@@ -75,7 +75,8 @@ public class MainMenu
                 _calculator.DisplayCalculations();
                 return;
             case _seedYieldTrackerOption:
-                _seedYieldTracker.DisplaySeedYieldStats();
+                _seedYieldTrackerMenu.DisplayMenu();
+                await _seedYieldTrackerMenu.GetUserChoice();
                 return;
             default:
                 Console.WriteLine("TODO: This feature hasn't been implemented yet");
